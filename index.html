@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash-Flow Salary & Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Cash-Flow</h1>
+    <p class="subtitle">Salary & Expense Tracker using Vanilla JavaScript</p>
+
+    <div class="summary">
+      <div class="summary-box">
+        <h3>Total Salary</h3>
+        <p id="salaryDisplay">₹0.00</p>
+      </div>
+      <div class="summary-box">
+        <h3>Total Expenses</h3>
+        <p id="expensesDisplay">₹0.00</p>
+      </div>
+      <div class="summary-box">
+        <h3>Remaining Balance</h3>
+        <p id="balanceDisplay">₹0.00</p>
+      </div>
+    </div>
+
+    <div id="warningBox" class="warning">Warning: Remaining balance is below 10% of your salary.</div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Manage Finance</h2>
+
+        <div class="form-group">
+          <label for="currencySelect">Select Currency</label>
+          <select id="currencySelect">
+            <option value="INR">INR (₹)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+          <p class="muted">Base values are stored in INR. Display values convert automatically.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="salaryInput">Total Salary</label>
+          <input type="number" id="salaryInput" placeholder="Enter total salary" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="expenseName">Expense Name</label>
+          <input type="text" id="expenseName" placeholder="Enter expense name" />
+        </div>
+
+        <div class="form-group">
+          <label for="expenseAmount">Expense Amount</label>
+          <input type="number" id="expenseAmount" placeholder="Enter expense amount" min="0" />
+        </div>
+
+        <button id="addExpenseBtn" class="btn">Add Expense</button>
+        <button id="setSalaryBtn" class="btn btn-secondary">Set Salary</button>
+      </div>
+
+      <div class="card">
+        <h2>Expense List</h2>
+        <div id="expenseList" class="expense-list">
+          <!-- Expenses will be added here -->
+        </div>
+      </div>
+
+      <div class="card chart-card">
+        <h2>Expense Visualization</h2>
+        <canvas id="expenseChart"></canvas>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
